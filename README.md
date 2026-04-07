@@ -2,7 +2,7 @@
 
 This folder hosts everything needed to publish MemPalace as an Umbrel app. Umbrel apps are shipped as Git repositories that expose an app manifest plus the stack definition (Docker Compose). Plan:
 
-1. **`Dockerfile`** – builds the container that runs `python -m mempalace.mcp_server` inside a venv.
+1. **`Dockerfile`** – builds the container that exposes `mempalace.mcp_server` over TCP via `socat` (each connection spawns a fresh stdio-bound server, matching the MCP design).
 2. **`docker-compose.yml`** – wraps the container with the required volumes/ports for Umbrel. Uses Compose v2 syntax without a `version` key (Umbrel requirement).
 3. **`umbrel-app.yml`** – metadata (id, name, version, repo, icon URLs, etc.).
 4. **`README.md`** – this file, plus end-user instructions.
@@ -22,3 +22,7 @@ This folder hosts everything needed to publish MemPalace as an Umbrel app. Umbre
 - Document how Codex hooks/MCP clients reach the Umbrel-hosted service (SSH tunnel vs LAN port).
 
 Once these items are ready we can split off the `umbrel` folder into its own repo and point Umbrel/Portainer at it.
+
+## TCP/STDIO Bridge
+
+`mempalace.mcp_server` speaks JSON-RPC over stdio. Inside the container we wrap it with `socat`, which listens on `MEMPALACE_PORT` (default 5005) and spawns a fresh server per TCP connection while wiring the socket to stdin/stdout. Clients can connect directly via `nc <umbrel-ip> 5005` or tunnel the port back to localhost before registering the MCP endpoint.

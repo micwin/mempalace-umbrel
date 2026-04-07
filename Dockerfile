@@ -9,7 +9,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends build-essential curl && \
+    apt-get install -y --no-install-recommends build-essential curl socat netcat-openbsd && \
     rm -rf /var/lib/apt/lists/*
 
 RUN python -m venv /opt/venv

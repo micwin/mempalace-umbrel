@@ -12,7 +12,7 @@ services:
     ports:
       - "5005:5005"
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
+      test: ["CMD", "nc", "-z", "localhost", "5005"]
       interval: 30s
       timeout: 5s
       retries: 5
