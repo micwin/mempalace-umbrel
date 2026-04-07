@@ -1,0 +1,24 @@
+id: mempalace
+name: MemPalace
+category: ai
+version: 0.1.0
+tagline: Local AI memory stack
+description: >
+  MemPalace stores and retrieves every AI conversation locally with AAAK compression,
+  providing an MCP server your agents can talk to without any cloud dependency.
+developer: Milla J / Community
+website: https://github.com/milla-jovovich/mempalace
+repo: https://github.com/milla-jovovich/mempalace
+support: https://discord.com/invite/ycTQQCu6kn
+release_notes: |
+  - Initial proof-of-concept Umbrel app
+  - Runs mempalace.mcp_server inside a container
+  - Exposes port 5005 for MCP clients
+dependencies: []
+default_password: ""
+exposes:
+  - type: ingress
+    port: 5005
+    security: sensitive
+assets:
+  license: ./LICENSE

@@ -1,0 +1,22 @@
+services:
+  mempalace:
+    build:
+      context: .
+    container_name: mempalace
+    restart: unless-stopped
+    environment:
+      - MEMPALACE_HOME=/data/palace
+      - MEMPALACE_PORT=5005
+    volumes:
+      - mempalace-data:/data
+    ports:
+      - "5005:5005"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5005/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mempalace-data:
+    driver: local
